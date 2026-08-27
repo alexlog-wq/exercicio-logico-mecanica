@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raciocínio Lógico-Matemático | Manutenção Automotiva</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --card:#ffffff;
+    --ink:#1e293b;
+    --muted:#64748b;
+    --accent:#2563eb;
+    --accent-dark:#1d4ed8;
+    --ok:#16a34a;
+    --ok-bg:#f0fdf4;
+    --bad:#dc2626;
+    --bad-bg:#fef2f2;
+    --border:#e2e8f0;
+    --block:#eff6ff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Roboto, Arial, sans-serif;
+    background:linear-gradient(180deg,#0f172a 0%, #1e293b 260px, #f1f5f9 260px);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  header{
+    max-width:820px;
+    margin:0 auto;
+    padding:40px 20px 24px;
+    color:#fff;
+    text-align:center;
+  }
+  header h1{
+    font-size:1.6rem;
+    margin:0 0 6px;
+  }
+  header p{
+    margin:4px 0;
+    color:#cbd5e1;
+    font-size:0.95rem;
+  }
+  .badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:0.78rem;
+    margin-top:10px;
+    letter-spacing:.03em;
+  }
+  main{
+    max-width:820px;
+    margin:0 auto;
+    padding:0 16px 80px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(15,23,42,0.08);
+    padding:24px 22px;
+    margin-bottom:20px;
+    border:1px solid var(--border);
+  }
+  .intro-card{ margin-top:-40px; }
+  .id-fields{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:16px;
+  }
+  .id-fields label{
+    display:block;
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-bottom:4px;
+    font-weight:600;
+  }
+  .id-fields input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:0.95rem;
+  }
+  .block-title{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--accent);
+    font-weight:700;
+    background:var(--block);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:6px;
+    margin-bottom:10px;
+  }
+  .block-desc{
+    font-size:0.88rem;
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+  .question{
+    padding:16px 0;
+    border-top:1px solid var(--border);
+  }
+  .question:first-of-type{ border-top:none; }
+  .q-number{
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:8px;
+    line-height:1.45;
+  }
+  .q-number span{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    width:26px;
+    height:26px;
+    line-height:26px;
+    text-align:center;
+    border-radius:50%;
+    font-size:0.8rem;
+    margin-right:8px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-left:34px;
+  }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+    font-size:0.94rem;
+  }
+  .option:hover{ border-color:var(--accent); background:#f8fafc; }
+  .option input{ margin-top:3px; accent-color:var(--accent); }
+  .option.correct{ border-color:var(--ok); background:var(--ok-bg); }
+  .option.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .explanation{
+    margin:10px 0 0 34px;
+    padding:12px 14px;
+    background:#f8fafc;
+    border-left:3px solid var(--accent);
+    border-radius:6px;
+    font-size:0.87rem;
+    color:#334155;
+    display:none;
+  }
+  .explanation.show{ display:block; }
+  .explanation b{ color:var(--accent-dark); }
+  footer.actions{
+    position:sticky;
+    bottom:16px;
+    display:flex;
+    justify-content:center;
+    margin-top:10px;
+  }
+  .btn{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:14px 36px;
+    border-radius:999px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(37,99,235,0.35);
+    transition:transform .1s, background .15s;
+  }
+  .btn:hover{ background:var(--accent-dark); }
+  .btn:active{ transform:scale(0.98); }
+  .btn:disabled{ background:#94a3b8; box-shadow:none; cursor:not-allowed; }
+  .result-card{
+    text-align:center;
+    display:none;
+  }
+  .result-card.show{ display:block; }
+  .result-score{
+    font-size:2.6rem;
+    font-weight:800;
+    color:var(--accent);
+    margin:4px 0;
+  }
+  .result-sub{ color:var(--muted); font-size:0.95rem; }
+  .progress-wrap{
+    max-width:820px;
+    margin:0 auto;
+    padding:0 16px;
+    position:sticky;
+    top:0;
+    z-index:5;
+  }
+  .progress-bar{
+    height:6px;
+    background:#e2e8f0;
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:6px;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--accent);
+    width:0%;
+    transition:width .2s ease;
+  }
+  .progress-label{
+    font-size:0.75rem;
+    color:var(--muted);
+    text-align:right;
+  }
+  .missing{
+    outline:2px solid var(--bad);
+    outline-offset:3px;
+    border-radius:12px;
+  }
+  .note-box{
+    background:#fffbeb;
+    border:1px solid #fde68a;
+    color:#92400e;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:0.85rem;
+    margin-top:14px;
+    display:none;
+  }
+  .note-box.show{ display:block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Curso Técnico em Manutenção Automotiva — Matemática Instrumental</div>
+  <h1>Exercício de Raciocínio Lógico-Matemático</h1>
+  <p>Nível Intermediário · 30 questões · Operadores lógicos, dedução, sequências, verdade/falsidade, combinatória e lógica de tabelas</p>
+</header>
+
+<main>
+  <div class="card intro-card" id="introCard">
+    <div class="block-title">Antes de começar</div>
+    <p class="block-desc" style="margin-bottom:6px;">
+      Leia cada questão com atenção redobrada — algumas conclusões aparentemente óbvias escondem armadilhas de raciocínio.
+      Ao final, você verá sua pontuação e a explicação de cada resposta.
+    </p>
+    <div class="id-fields">
+      <div>
+        <label for="studentName">Nome completo</label>
+        <input type="text" id="studentName" placeholder="Digite seu nome">
+      </div>
+      <div>
+        <label for="studentClass">Turma</label>
+        <input type="text" id="studentClass" placeholder="Ex.: MEC-2026.1">
+      </div>
+    </div>
+  </div>
+
+  <form id="quizForm"></form>
+
+  <footer class="actions">
+    <button class="btn" id="submitBtn" type="button">Corrigir exercício</button>
+  </footer>
+
+  <div class="card result-card" id="resultCard">
+    <div class="block-title">Resultado</div>
+    <div class="result-score" id="scoreText">0 / 30</div>
+    <div class="result-sub" id="scoreMsg"></div>
+    <div class="result-sub" id="scoreName" style="margin-top:10px;font-weight:600;"></div>
+  </div>
+</main>
+
+<script>
+const DATA = [
+  { block: "BLOCO 1 — Operadores Lógicos (E, OU, NÃO)",
+    desc: "Preste atenção ao conectivo lógico usado em cada afirmação — ele muda completamente a conclusão correta.",
+    questions: [
+      { q: '"O carro liga SE a bateria estiver carregada E o motor de arranque funcionar." A bateria está carregada, mas o motor de arranque está com defeito. O carro liga?',
+        options: ["Sim","Não","Talvez","Não é possível saber"], correct: 1,
+        exp: "Com o conectivo 'E', as duas condições precisam ser verdadeiras ao mesmo tempo. Como uma delas falhou (motor de arranque com defeito), o carro não liga." },
+      { q: '"Uma peça é aprovada no controle de qualidade SE não tiver rachaduras OU se tiver sido reparada." Uma peça tem uma pequena rachadura, mas foi reparada. Ela é aprovada?',
+        options: ["Sim","Não","Depende do tipo de reparo","Não é possível saber"], correct: 0,
+        exp: "Com o conectivo 'OU', basta que UMA das condições seja verdadeira. Mesmo com rachadura, a peça foi reparada — condição satisfeita — logo é aprovada." },
+      { q: '"Um pneu deve ser trocado SE a banda de rodagem estiver abaixo de 1,6 mm OU se houver bolha visível." Um pneu tem 3 mm de banda de rodagem e nenhuma bolha. Ele deve ser trocado segundo essa regra?',
+        options: ["Sim","Não","Talvez","Não é possível saber"], correct: 1,
+        exp: "Nenhuma das duas condições (banda abaixo de 1,6 mm ou bolha visível) é verdadeira, então a regra não exige a troca." },
+      { q: '"NÃO é seguro dirigir um veículo com os freios sem fluido." Um veículo está com o reservatório de fluido de freio cheio. Considerando apenas esse critério, o que podemos concluir?',
+        options: ["É seguro dirigir, considerando apenas esse critério","É seguro dirigir em qualquer condição, sem exceção","O veículo não tem freios","Não há relação entre fluido e segurança"], correct: 0,
+        exp: "A afirmação nega apenas a segurança quando falta fluido. Com o reservatório cheio, esse critério específico está atendido — mas isso não garante segurança total do veículo em outros aspectos (pastilhas, discos etc.)." },
+      { q: '"Uma revisão é considerada completa SE todos os fluidos forem verificados E os filtros forem trocados." Em uma revisão, todos os fluidos foram verificados, mas os filtros não foram trocados. A revisão é considerada completa?',
+        options: ["Sim","Não","Parcialmente","Não é possível saber"], correct: 1,
+        exp: "Como o conectivo é 'E', as duas condições precisam ocorrer. Faltando a troca dos filtros, a revisão não é considerada completa segundo essa regra." },
+    ]
+  },
+  { block: "BLOCO 2 — Dedução com Múltiplas Pistas",
+    desc: "Combine todas as pistas simultaneamente até chegar a uma única solução possível.",
+    questions: [
+      { q: "Quatro veículos (carro, moto, van, caminhão) ocupam quatro vagas numeradas de 1 a 4. Sabe-se que: o caminhão está na vaga 4; a van não está na vaga 1; a moto está na vaga imediatamente anterior à do carro. Em qual vaga está a van?",
+        options: ["1","2","3","4"], correct: 2,
+        exp: "Caminhão = vaga 4. Restam as vagas 1, 2 e 3 para van, moto e carro. Como a moto está imediatamente antes do carro, e a van não pode estar na vaga 1, a única combinação possível é: moto = 1, carro = 2, van = 3." },
+      { q: "Três técnicos (Marcos, Paula e Rui) são certificados cada um em uma especialidade diferente: motor, freios e elétrica. Sabe-se que: Marcos não é especialista em elétrica; Paula é especialista em freios. Em qual especialidade Marcos é certificado?",
+        options: ["Motor","Freios","Elétrica","Não é possível saber"], correct: 0,
+        exp: "Paula já ocupa 'freios'. Como Marcos não é elétrica, só resta 'motor' para ele — e Rui fica com elétrica." },
+      { q: "Quatro latas de óleo estão empilhadas em uma prateleira. Sabe-se que: a lata vermelha está acima da azul; a lata azul está acima da amarela; a lata amarela está acima da verde. Qual é a ordem das latas de cima para baixo?",
+        options: ["Vermelha, Azul, Amarela, Verde","Azul, Vermelha, Verde, Amarela","Vermelha, Amarela, Azul, Verde","Verde, Amarela, Azul, Vermelha"], correct: 0,
+        exp: "As pistas formam uma cadeia direta: vermelha > azul > amarela > verde (cada uma acima da seguinte), resultando na ordem: Vermelha, Azul, Amarela, Verde." },
+      { q: "Três clientes (Ana, Beto e Célia) realizaram três serviços diferentes: troca de óleo, alinhamento e balanceamento. Sabe-se que: Ana não fez troca de óleo; Beto fez alinhamento. Qual serviço Célia realizou?",
+        options: ["Troca de óleo","Alinhamento","Balanceamento","Não é possível saber"], correct: 0,
+        exp: "Beto já ocupa 'alinhamento'. Como Ana não fez troca de óleo, ela só pode ter feito 'balanceamento' — restando 'troca de óleo' para Célia." },
+      { q: "Quatro parafusos (P1, P2, P3, P4) têm torques diferentes — 10, 20, 30 e 40 Nm — não necessariamente nessa ordem. Sabe-se que: P1 tem torque maior que P2; P3 tem o menor torque de todos; P4 tem torque maior que P1. Qual parafuso tem o maior torque (40 Nm)?",
+        options: ["P1","P2","P3","P4"], correct: 3,
+        exp: "P3 = 10 Nm (o menor). Entre os valores restantes (20, 30, 40), a relação P2 < P1 < P4 dá: P2 = 20, P1 = 30, P4 = 40. Logo, P4 tem o maior torque." },
+    ]
+  },
+  { block: "BLOCO 3 — Sequências com Padrões Duplos ou Mistos",
+    desc: "Nestas sequências, a regra pode envolver mais de uma operação ou alternar entre operações diferentes.",
+    questions: [
+      { q: "Observe a sequência: 2, 4, 8, 16, ___. Qual é o próximo valor?",
+        options: ["24","28","32","36"], correct: 2,
+        exp: "O padrão dobra o valor anterior a cada termo (×2): 2, 4, 8, 16, 32." },
+      { q: "Observe a sequência de códigos de peça: A10, B20, C30, D40, ___. A letra avança uma posição no alfabeto e o número soma 10 a cada termo. Qual é o próximo código?",
+        options: ["E45","E50","F50","E60"], correct: 1,
+        exp: "A letra seguinte a D é E, e o número seguinte a 40 (somando 10) é 50. O próximo código é E50." },
+      { q: "Uma sequência alterna as operações '+5' e '×2': 3, 8, 16, 21, ___. Qual é o próximo valor?",
+        options: ["26","36","42","46"], correct: 2,
+        exp: "3 + 5 = 8; 8 × 2 = 16; 16 + 5 = 21; 21 × 2 = 42. O próximo valor, seguindo a alternância, é 42." },
+      { q: "Observe a sequência de medidas (em mm): 100, 90, 80, 70, ___. Qual é o próximo valor?",
+        options: ["55","60","65","50"], correct: 1,
+        exp: "O padrão decresce 10 unidades a cada termo. O próximo valor é 70 − 10 = 60." },
+      { q: "Uma sequência de pressões (em PSI) segue o padrão: 28, 30, 33, 37, ___. A diferença entre os termos aumenta em 1 unidade a cada passo (+2, +3, +4, +5...). Qual é o próximo valor?",
+        options: ["40","41","42","43"], correct: 2,
+        exp: "28 (+2) = 30; 30 (+3) = 33; 33 (+4) = 37; 37 (+5) = 42. O próximo valor é 42." },
+    ]
+  },
+  { block: "BLOCO 4 — Problemas de Verdade e Falsidade",
+    desc: "Analise cuidadosamente cada afirmação lógica — algumas conclusões parecem óbvias, mas exigem atenção redobrada.",
+    questions: [
+      { q: 'Dois mecânicos fazem afirmações sobre quem consertou um carro. Léo diz: "Eu não consertei o carro." Tiago diz: "Léo consertou o carro." Sabe-se que, entre as duas afirmações, exatamente uma é verdadeira. O que podemos concluir sobre quem consertou o carro?',
+        options: ["Foi o Léo","Foi o Tiago","Não foi nenhum dos dois","Não é possível determinar com certeza apenas com essas informações"], correct: 3,
+        exp: "As duas afirmações são exatamente opostas (uma nega o que a outra afirma). Isso significa que, seja qual for a realidade, sempre exatamente uma delas será verdadeira — a condição do enunciado é satisfeita nos dois cenários possíveis (Léo consertou ou não consertou). Por isso, essa informação sozinha não permite determinar quem de fato consertou o carro." },
+      { q: 'Um inspetor afirma: "Se a peça X está com defeito, então a peça Y também está." Sabe-se que a peça Y NÃO está com defeito. O que podemos concluir sobre a peça X?',
+        options: ["X está com defeito","X não está com defeito","Não podemos concluir nada","X e Y estão com defeito"], correct: 1,
+        exp: "Este é um caso válido de modus tollens: se P implica Q, e Q é falso, então P também é falso. Como Y não está com defeito, X também não está." },
+      { q: 'Um técnico afirma: "Todos os parafusos desta caixa estão com torque correto." Ao testar um parafuso da caixa, você encontra um com torque incorreto. O que podemos concluir sobre a afirmação do técnico?',
+        options: ["A afirmação é verdadeira","A afirmação é falsa, pois basta um contraexemplo para refutar um 'todos'","Não podemos concluir nada","O parafuso testado está correto"], correct: 1,
+        exp: "Uma afirmação do tipo 'todos os X têm a propriedade P' é refutada assim que se encontra UM único caso que não tem essa propriedade — um contraexemplo já é suficiente." },
+      { q: "Numa bancada, uma chave é allen OU é philips (nunca as duas coisas ao mesmo tempo). Você pega uma chave que NÃO é allen. O que podemos concluir?",
+        options: ["É philips","É allen","Pode ser qualquer uma","Não é possível saber"], correct: 0,
+        exp: "Como as opções são mutuamente exclusivas e cobrem todos os casos (ou uma, ou outra), não sendo allen, ela obrigatoriamente é philips." },
+      { q: 'Um mecânico afirma: "Se o carro está fazendo barulho no motor, então há um problema mecânico." Um carro está com um problema mecânico confirmado por diagnóstico. Podemos concluir que o carro está fazendo barulho no motor?',
+        options: ["Sim, com certeza","Não necessariamente — nem todo problema mecânico produz barulho perceptível","O carro está quebrado","Não é possível haver problema sem barulho"], correct: 1,
+        exp: "A afirmação original garante que barulho implica problema, mas não garante a recíproca (que todo problema mecânico produza barulho). Concluir isso seria a falácia da afirmação do consequente." },
+    ]
+  },
+  { block: "BLOCO 5 — Raciocínio Combinatório Básico",
+    desc: "Calcule de quantas formas diferentes é possível combinar ou organizar os elementos descritos.",
+    questions: [
+      { q: "Uma oficina tem 3 modelos de filtro de óleo e 2 modelos de filtro de ar. De quantas formas diferentes é possível combinar um filtro de óleo com um filtro de ar?",
+        options: ["5","6","7","8"], correct: 1,
+        exp: "Princípio multiplicativo: 3 × 2 = 6 combinações possíveis." },
+      { q: "Um mecânico tem 4 chaves diferentes e precisa escolher 2 para levar a um serviço externo (a ordem de escolha não importa). De quantas formas diferentes ele pode escolher essas 2 chaves?",
+        options: ["4","6","8","12"], correct: 1,
+        exp: "As combinações possíveis de 2 chaves entre 4 são: (1,2), (1,3), (1,4), (2,3), (2,4), (3,4) — totalizando 6 combinações." },
+      { q: "Uma oficina oferece 3 opções de óleo (mineral, semissintético, sintético) e 3 opções de filtro (básico, intermediário, premium). Quantas combinações diferentes de óleo + filtro um cliente pode escolher?",
+        options: ["6","8","9","12"], correct: 2,
+        exp: "Princípio multiplicativo: 3 × 3 = 9 combinações possíveis." },
+      { q: "Um técnico precisa organizar 3 ferramentas diferentes em fileira sobre a bancada. De quantas maneiras diferentes ele pode organizá-las (considerando todas as ordens possíveis)?",
+        options: ["3","6","9","12"], correct: 1,
+        exp: "O número de formas de organizar 3 itens em ordem é 3! (fatorial de 3) = 3 × 2 × 1 = 6." },
+      { q: "Uma van de manutenção pode ser equipada com 2 tipos de pneu (comum ou reforçado) e 2 tipos de suspensão (normal ou reforçada). Quantas configurações diferentes de pneu + suspensão são possíveis?",
+        options: ["2","3","4","6"], correct: 2,
+        exp: "Princípio multiplicativo: 2 × 2 = 4 configurações possíveis." },
+    ]
+  },
+  { block: "BLOCO 6 — Lógica de Tabelas (Grades de Dedução)",
+    desc: "Organize mentalmente (ou no papel, em uma tabela) as pistas fornecidas para chegar à resposta de cada questão.",
+    questions: [
+      { q: "Três carros (Fiesta, Onix e HB20) foram revisados em três dias diferentes (segunda, terça e quarta), um carro por dia. Sabe-se que: o Fiesta foi revisado antes do Onix; o HB20 foi revisado na terça-feira. Em que dia o Fiesta foi revisado?",
+        options: ["Segunda","Terça","Quarta","Não é possível saber"], correct: 0,
+        exp: "HB20 ocupa a terça-feira. Restam segunda e quarta para Fiesta e Onix. Como o Fiesta foi revisado antes do Onix, o Fiesta fica com segunda-feira e o Onix com quarta-feira." },
+      { q: "(Mesmo cenário da questão anterior) Em que dia o Onix foi revisado?",
+        options: ["Segunda","Terça","Quarta","Não é possível saber"], correct: 2,
+        exp: "Como resolvido na questão anterior, o Onix foi revisado na quarta-feira." },
+      { q: "Quatro peças (P1 a P4) foram testadas em 4 bancadas numeradas de 1 a 4, uma peça por bancada. Sabe-se que: P1 está em uma bancada de número ímpar; P2 está na bancada 2; P3 está na bancada imediatamente seguinte à de P2; P4 ocupa a bancada restante. Em que bancada está P1?",
+        options: ["1","2","3","4"], correct: 0,
+        exp: "P2 = bancada 2. P3 = bancada seguinte a P2 = bancada 3. Restam as bancadas 1 e 4 para P1 e P4. Como P1 precisa estar em bancada ímpar, P1 = bancada 1, e P4 = bancada 4." },
+      { q: "(Mesmo cenário da questão anterior) Em que bancada está P4?",
+        options: ["1","2","3","4"], correct: 3,
+        exp: "Como resolvido na questão anterior, P4 ocupa a bancada 4 (a única restante depois de P1, P2 e P3 serem posicionados)." },
+      { q: "Em uma prateleira com três níveis (superior, médio e inferior), estão guardados óleo, graxa e solvente, um item por nível. Sabe-se que: o óleo não está no nível superior; a graxa está acima do solvente; o óleo está no nível médio. Em qual nível está o solvente?",
+        options: ["Superior","Médio","Inferior","Não é possível saber"], correct: 2,
+        exp: "Óleo = nível médio (dado diretamente). Restam superior e inferior para graxa e solvente. Como a graxa está acima do solvente, a graxa fica no nível superior e o solvente no nível inferior." },
+    ]
+  }
+];
+
+const form = document.getElementById('quizForm');
+let qIndex = 0;
+let total = 0;
+
+DATA.forEach((block, bIdx) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<div class="block-title">${block.block}</div><p class="block-desc">${block.desc}</p>`;
+
+  block.questions.forEach((item) => {
+    qIndex++;
+    total++;
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.dataset.qid = qIndex;
+    qDiv.dataset.correct = item.correct;
+
+    let optsHtml = '';
+    item.options.forEach((opt, i) => {
+      const letter = String.fromCharCode(65 + i);
+      optsHtml += `
+        <label class="option" data-idx="${i}">
+          <input type="radio" name="q${qIndex}" value="${i}">
+          <span><b>${letter})</b> ${opt}</span>
+        </label>`;
+    });
+
+    qDiv.innerHTML = `
+      <div class="q-number"><span>${qIndex}</span>${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" data-exp>${item.exp}</div>
+    `;
+    card.appendChild(qDiv);
+  });
+
+  form.appendChild(card);
+});
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const questions = document.querySelectorAll('.question');
+  let unanswered = [];
+  questions.forEach(q => {
+    const name = 'q' + q.dataset.qid;
+    const checked = form.querySelector(`input[name="${name}"]:checked`);
+    if (!checked) unanswered.push(q);
+  });
+
+  if (unanswered.length > 0) {
+    unanswered[0].scrollIntoView({behavior:'smooth', block:'center'});
+    let note = document.getElementById('missingNote');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'missingNote';
+      note.className = 'note-box show';
+      note.textContent = `Você ainda tem ${unanswered.length} questão(ões) sem resposta. Responda tudo antes de corrigir.`;
+      document.getElementById('submitBtn').insertAdjacentElement('beforebegin', note);
+    } else {
+      note.textContent = `Você ainda tem ${unanswered.length} questão(ões) sem resposta. Responda tudo antes de corrigir.`;
+      note.classList.add('show');
+    }
+    return;
+  }
+
+  const existingNote = document.getElementById('missingNote');
+  if (existingNote) existingNote.classList.remove('show');
+
+  let score = 0;
+  questions.forEach(q => {
+    const name = 'q' + q.dataset.qid;
+    const correctIdx = parseInt(q.dataset.correct, 10);
+    const checked = form.querySelector(`input[name="${name}"]:checked`);
+    const chosenIdx = parseInt(checked.value, 10);
+    const opts = q.querySelectorAll('.option');
+
+    opts.forEach((opt, i) => {
+      opt.querySelector('input').disabled = true;
+      if (i === correctIdx) opt.classList.add('correct');
+      else if (i === chosenIdx) opt.classList.add('incorrect');
+    });
+
+    if (chosenIdx === correctIdx) score++;
+    q.querySelector('[data-exp]').classList.add('show');
+  });
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = 'Exercício corrigido';
+
+  const name = document.getElementById('studentName').value.trim();
+  const turma = document.getElementById('studentClass').value.trim();
+  const pct = Math.round((score/total)*100);
+
+  document.getElementById('scoreText').textContent = `${score} / ${total}`;
+  let msg = '';
+  if (pct >= 90) msg = `Excelente! Aproveitamento de ${pct}%. Domínio sólido do raciocínio lógico.`;
+  else if (pct >= 70) msg = `Bom resultado! Aproveitamento de ${pct}%. Revise os itens marcados em vermelho.`;
+  else if (pct >= 50) msg = `Aproveitamento de ${pct}%. Vale revisar os blocos com mais erros antes da próxima avaliação.`;
+  else msg = `Aproveitamento de ${pct}%. Releia as explicações de cada questão com calma — o objetivo é aprender, não só pontuar.`;
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreName').textContent = (name || turma) ? `${name}${turma ? ' — ' + turma : ''}` : '';
+
+  const resultCard = document.getElementById('resultCard');
+  resultCard.classList.add('show');
+  resultCard.scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+
+</body>
+</html>
